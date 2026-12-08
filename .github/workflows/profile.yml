@@ -2,29 +2,36 @@ name: Refresh profile
 
 on:
   schedule:
-    - cron: "0 3 * * 1"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
+    paths: ["scripts/**", ".github/workflows/**"]
 
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
 jobs:
-  journey:
+  live:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/build_journey.py
-      - name: Commit chart
+      - run: python scripts/build_profile.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/journey.svg
-          git diff --cached --quiet || (git commit -m "chore: refresh contribution journey" && git push)
+          git add README.md assets/
+          git diff --cached --quiet || (git commit -m "chore: refresh live profile stats" && git push)
 
   snake:
     runs-on: ubuntu-latest

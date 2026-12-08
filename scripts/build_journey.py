@@ -1,14 +1,8 @@
-"""Rebuild assets/journey.svg from the public GitHub contribution calendar."""
+"""Render assets/journey.svg: monthly contributions since the account was created."""
 
 import datetime
-import re
-import sys
-import urllib.request
-from pathlib import Path
 
-USER = "prakashsam25"
-START = datetime.date(2023, 7, 1)
-OUT = Path(__file__).resolve().parent.parent / "assets" / "journey.svg"
+from contrib import Stats
 
 YEAR_COLORS = {
     2023: ("#3b82f6", "#60a5fa"),
@@ -19,41 +13,12 @@ YEAR_COLORS = {
 }
 
 
-def fetch_days(today: datetime.date) -> dict[str, int]:
-    days: dict[str, int] = {}
-    for year in range(START.year, today.year + 1):
-        url = f"https://github.com/users/{USER}/contributions?from={year}-01-01&to={year}-12-31"
-        req = urllib.request.Request(url, headers={"User-Agent": "journey-builder"})
-        html = urllib.request.urlopen(req, timeout=30).read().decode()
-        cells = dict(re.findall(r'data-date="([\d-]+)" id="(contribution-day-component-[\d-]+)"', html))
-        tips = dict(re.findall(r'<tool-tip[^>]*for="(contribution-day-component-[\d-]+)"[^>]*>([^<]+)<', html))
-        for date, cell_id in cells.items():
-            match = re.match(r"(\d+)", tips.get(cell_id, ""))
-            days[date] = int(match.group(1)) if match else 0
-    return {d: n for d, n in days.items() if START.isoformat() <= d <= today.isoformat()}
-
-
-def longest_streak(days: dict[str, int]) -> int:
-    best = run = 0
-    for date in sorted(days):
-        run = run + 1 if days[date] else 0
-        best = max(best, run)
-    return best
-
-
-def render(days: dict[str, int]) -> str:
-    months: dict[str, int] = {}
-    for date, n in days.items():
-        months[date[:7]] = months.get(date[:7], 0) + n
-    keys = sorted(months)
-    years: dict[int, int] = {}
-    for key in keys:
-        years[int(key[:4])] = years.get(int(key[:4]), 0) + months[key]
-
-    total = sum(days.values())
-    active = sum(1 for n in days.values() if n)
-    streak = longest_streak(days)
-    best_day, best_n = max(days.items(), key=lambda kv: kv[1])
+def render(stats: Stats) -> str:
+    months = stats.months
+    keys = list(months)
+    years = {y.year: y.total for y in stats.years}
+    total, active, streak = stats.total, stats.active, stats.streak
+    best_day, best_n = stats.best_day, stats.best_day_n
 
     width, height = 1200, 440
     left, right, top, bottom = 64, 40, 150, 360
@@ -131,18 +96,3 @@ def render(days: dict[str, int]) -> str:
     parts.append(f'<rect x="60" y="{height - 2}" width="{width - 120}" height="2" fill="url(#ink)" opacity="0.8"/>')
     parts.append("</svg>")
     return "\n".join(parts)
-
-
-def main() -> int:
-    days = fetch_days(datetime.date.today())
-    if not days:
-        print("no contribution data found", file=sys.stderr)
-        return 1
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(render(days))
-    print(f"wrote {OUT} ({sum(days.values())} contributions)")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

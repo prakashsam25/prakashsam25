@@ -1,10 +1,9 @@
-"""Generate the static profile artwork: hero banner and timeline."""
+"""Render the hero banner and the year-by-year timeline from live stats."""
 
-import math
+import datetime
 import random
-from pathlib import Path
 
-ASSETS = Path(__file__).resolve().parent.parent / "assets"
+from contrib import JOINED, Stats
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 MONO_CHAR = 0.602
@@ -137,7 +136,7 @@ def chip(x: float, y: float, w: float, value: str, label: str, color: str) -> st
     )
 
 
-def banner() -> str:
+def banner(stats: Stats, projects: int) -> str:
     w, h = 1200, 440
     style = f"""
     .name{{font-size:82px;font-weight:800;letter-spacing:-0.035em}}
@@ -177,29 +176,53 @@ def banner() -> str:
                 "training agents that learn from every task",
                 "turning evals into release gates",
                 "shipping fixes to OWASP, Microsoft & HF",
-                "3,500+ contributions, still compounding",
+                f"{stats.total:,} contributions, still compounding",
             ],
             x=90, y=268, size=19, cycle=18,
         ).replace("&", "&amp;"),
         "</g>",
         '<g class="rise" style="animation-delay:.5s">',
-        chip(64, 318, 176, "3,500+", "CONTRIBUTIONS", BLUE),
-        chip(252, 318, 176, "74×", "GROWTH SINCE 2023", PINK),
-        chip(440, 318, 176, "8", "UPSTREAM PROJECTS", AMBER),
+        chip(64, 318, 176, f"{stats.total:,}", "CONTRIBUTIONS", BLUE),
+        chip(252, 318, 176, f"{stats.growth:.0f}×", f"GROWTH SINCE {stats.years[0].year}", PINK),
+        chip(440, 318, 176, str(projects), "UPSTREAM PROJECTS", AMBER),
         "</g>",
         neural_net(cx=955, top=50, bottom=390),
     ]
     return svg(w, h, common_defs(w, h), "\n".join(body), style)
 
 
-def timeline() -> str:
+YEAR_TITLES = {2023: "Hello, world", 2024: "Getting serious", 2025: "Shipping", 2026: "Compounding", 2027: "Scaling up"}
+YEAR_COLORS = [BLUE, VIOLET, PINK, AMBER, "#34d399"]
+
+
+def _day(date: str) -> str:
+    d = datetime.date.fromisoformat(date)
+    return f"{d:%b} {d.day}"
+
+
+def _multiplier(cur: int, prev: int) -> str:
+    if not prev:
+        return ""
+    m = cur / prev
+    return f"{m:.0f}×" if m >= 10 else f"{m:.1f}×"
+
+
+def timeline(stats: Stats) -> str:
     w, h = 1200, 350
-    years = [
-        ("2023", "Hello, world", "31", "", ["Account opened July 17.", "August was the busiest month."], BLUE),
-        ("2024", "Getting serious", "437", "14×", ["Active every month from April.", "November peaked at 87."], VIOLET),
-        ("2025", "Shipping", "823", "1.9×", ["154 contributions in January.", "21 in a single day on Aug 12."], PINK),
-        ("2026", "Compounding", "2,298+", "2.8×", ["A 12-day streak in June.", "86 contributions on June 22."], AMBER),
-    ]
+    shown = stats.years[-4:]
+    years = []
+    for y in shown:
+        prev = next((p.total for p in stats.years if p.year == y.year - 1), 0)
+        month = datetime.date.fromisoformat(y.best_month + "-01").strftime("%B")
+        first = f"Account opened {_day(JOINED.isoformat())}." if y.year == JOINED.year else f"Best month: {month} ({y.best_month_n:,})."
+        if y.year == JOINED.year:
+            second = f"Busiest month: {month}."
+        elif y.streak >= 10:
+            second = f"A {y.streak}-day streak; {y.best_day_n} on {_day(y.best_day)}."
+        else:
+            second = f"{y.best_day_n} in a single day on {_day(y.best_day)}."
+        color = YEAR_COLORS[(y.year - stats.years[0].year) % len(YEAR_COLORS)]
+        years.append((str(y.year), YEAR_TITLES.get(y.year, "Level up"), f"{y.total:,}", _multiplier(y.total, prev), [first, second], color))
     style = """
     .yr{font-size:15px;font-weight:800;letter-spacing:0.2em}
     .tt{fill:#f8fafc;font-size:24px;font-weight:800;letter-spacing:-0.01em}
@@ -219,9 +242,10 @@ def timeline() -> str:
         f'<stop offset="0.7" stop-color="{PINK}"/><stop offset="1" stop-color="{AMBER}"/></linearGradient>'
     )
     body = [backdrop(w, h, [(200, 300, 200, "#1e3a8a", "40 -20"), (1000, 40, 220, "#78350f", "-40 30")])]
-    col_w, x0, line_y = 270, 75, 64
-    body.append(f'<line x1="{x0}" y1="{line_y}" x2="{x0 + col_w * 3 + 40}" y2="{line_y}" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>')
-    body.append(f'<line x1="{x0}" y1="{line_y}" x2="{x0 + col_w * 3 + 40}" y2="{line_y}" stroke="url(#track)" stroke-width="2.5" class="track"/>')
+    x0, line_y = 75, 64
+    col_w = 270 if len(years) == 4 else (w - 2 * x0) / max(len(years), 1)
+    body.append(f'<line x1="{x0}" y1="{line_y}" x2="{x0 + col_w * (len(years) - 1) + 40}" y2="{line_y}" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>')
+    body.append(f'<line x1="{x0}" y1="{line_y}" x2="{x0 + col_w * (len(years) - 1) + 40}" y2="{line_y}" stroke="url(#track)" stroke-width="2.5" class="track"/>')
     for i, (yr, title, num, mult, desc, color) in enumerate(years):
         x = x0 + i * col_w
         delay = 0.25 + i * 0.35
@@ -242,14 +266,3 @@ def timeline() -> str:
             body.append(f'<text x="{x}" y="{line_y + 198 + j * 22}" class="d">{line}</text>')
         body.append("</g>")
     return svg(w, h, defs, "\n".join(body), style)
-
-
-def main() -> None:
-    ASSETS.mkdir(exist_ok=True)
-    (ASSETS / "hero.svg").write_text(banner())
-    (ASSETS / "timeline.svg").write_text(timeline())
-    print("wrote hero.svg, timeline.svg")
-
-
-if __name__ == "__main__":
-    main()
