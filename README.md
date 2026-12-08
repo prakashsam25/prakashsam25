@@ -4,8 +4,6 @@
 
 <p align="center">
   <a href="https://iamprakashs.github.io"><img src="https://img.shields.io/badge/portfolio-iamprakashs.github.io-8b5cf6?style=for-the-badge&labelColor=0b1020" alt="Portfolio"/></a>
-  <img src="https://img.shields.io/badge/contributions-3%2C500%2B-f472b6?style=for-the-badge&labelColor=0b1020" alt="3,500+ contributions"/>
-  <img src="https://img.shields.io/badge/since-July%202023-fbbf24?style=for-the-badge&labelColor=0b1020" alt="Since July 2023"/>
 </p>
 
 ---
