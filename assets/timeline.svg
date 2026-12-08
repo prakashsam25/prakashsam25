@@ -75,7 +75,7 @@
 <circle cx="892" cy="64" r="7" fill="none" stroke="#fbbf24" stroke-width="2" class="halo" style="animation-delay:1.30s"/>
 <text x="885" y="116" class="yr" fill="#fbbf24">2026</text>
 <text x="885" y="148" class="tt">Compounding</text>
-<text x="885" y="204" class="num">2,308</text>
+<text x="885" y="204" class="num">2,298</text>
 <rect x="1012.5" y="178" width="56" height="24" rx="12" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.55"/><text x="1022.5" y="194.5" class="mult" fill="#fbbf24">2.8×</text>
 <text x="885" y="226" class="unit">CONTRIBUTIONS</text>
 <text x="885" y="262" class="d">Best month: June (332).</text>
