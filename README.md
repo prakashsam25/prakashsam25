@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="Prakash Samanta, Lead AI/ML Engineer, Technical Lead" width="100%"/>
+  <img src="./assets/banner.svg" alt="Prakash Samanta, Lead AI/ML Engineer, Technical Lead" width="100%"/>
 </p>
 
 <p align="center">
