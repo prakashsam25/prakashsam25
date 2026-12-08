@@ -30,7 +30,8 @@ def fetch_days(today: datetime.date) -> dict[str, int]:
         for date, cell_id in cells.items():
             match = re.match(r"(\d+)", tips.get(cell_id, ""))
             days[date] = int(match.group(1)) if match else 0
-    return {d: n for d, n in sorted(days.items()) if START.isoformat() <= d <= today.isoformat()}
+    last = (today + datetime.timedelta(days=1)).isoformat()
+    return {d: n for d, n in sorted(days.items()) if START.isoformat() <= d <= last}
 
 
 def _streak(dates: list[str], days: dict[str, int]) -> tuple[int, str, str]:
