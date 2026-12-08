@@ -20,18 +20,9 @@ prakash = {
     "role":       "Lead AI/ML Engineer, Technical Lead",
     "thinks_in":  ["rewards", "evals", "release gates", "feedback loops"],
     "ships_with": ["Python", "TypeScript", "PyTorch", "Hugging Face TRL", "LLM APIs", "MCP"],
-    "currently":  "building CompoundAI, where every task an agent does becomes training signal",
     "motto":      "Small improvements, compounded daily.",
 }
 ```
-
----
-
-### Now building
-
-<p align="center">
-  <img src="./assets/compoundai.svg" alt="CompoundAI: a five-step loop of environment, scored episodes, human review, improvement and a release gate" width="100%"/>
-</p>
 
 ---
 

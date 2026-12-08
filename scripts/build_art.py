@@ -1,4 +1,4 @@
-"""Generate the static profile artwork: banner, timeline and the CompoundAI loop card."""
+"""Generate the static profile artwork: hero banner and timeline."""
 
 import math
 import random
@@ -244,75 +244,11 @@ def timeline() -> str:
     return svg(w, h, defs, "\n".join(body), style)
 
 
-def loop_card() -> str:
-    w, h = 1200, 380
-    style = f"""
-    .eyebrow{{fill:#34d399;font-size:12px;font-weight:700;letter-spacing:0.24em}}
-    .title{{font-size:52px;font-weight:800;letter-spacing:-0.03em}}
-    .tag{{fill:#f8fafc;font-size:22px;font-weight:600}}
-    .body{{fill:#94a3b8;font-size:15px}}
-    .code{{fill:#cbd5e1;font-family:{MONO};font-size:13px}}
-    .nl{{fill:#f8fafc;font-size:14px;font-weight:700}}
-    .ns{{fill:#94a3b8;font-size:11.5px}}
-    .num{{font-size:12px;font-weight:800}}
-    .spin{{animation:spin 30s linear infinite;transform-origin:880px 190px}}
-    @keyframes spin{{to{{transform:rotate(360deg)}}}}"""
-    body = [backdrop(w, h, [(160, 340, 220, "#064e3b", "50 -30"), (900, 180, 240, "#4c1d95", "-40 30")])]
-    body += [
-        '<text x="64" y="84" class="eyebrow">● NOW BUILDING</text>',
-        '<text x="60" y="146" class="title" fill="url(#ink)">CompoundAI</text>',
-        '<text x="64" y="184" class="tag">Every task teaches.</text>',
-        '<text x="64" y="222" class="body">A loop that turns any AI workflow into one that improves itself:</text>',
-        '<text x="64" y="244" class="body">score every attempt, let humans fix only the uncertain cases, learn,</text>',
-        '<text x="64" y="266" class="body">and ship a new version only when it beats the current one.</text>',
-        '<rect x="64" y="292" width="420" height="40" rx="10" fill="#000000" fill-opacity="0.35" stroke="#ffffff" stroke-opacity="0.08"/>',
-        f'<text x="82" y="317" class="code"><tspan fill="{PINK}">decision</tspan> = ReleaseGate().decide(new, current)</text>',
-    ]
-
-    cx, cy, r = 880, 190, 128
-    stages = [
-        ("Environment", "tasks + reward", BLUE),
-        ("Episodes", "every attempt scored", VIOLET),
-        ("Review", "humans fix the unsure", PINK),
-        ("Improve", "memory · SFT · GRPO", AMBER),
-        ("Release gate", "ship only if better", "#34d399"),
-    ]
-    body.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>')
-    body.append(
-        f'<g class="spin"><circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ink)" stroke-width="2.5" '
-        f'stroke-dasharray="120 684" stroke-linecap="round" filter="url(#glow)"/></g>'
-    )
-    ring = f"M{cx},{cy - r} a{r},{r} 0 1,1 -0.01,0"
-    for k in range(3):
-        body.append(
-            f'<circle r="4.5" fill="#ffffff" filter="url(#glow)">'
-            f'<animateMotion path="{ring}" dur="9s" begin="{k * 3}s" repeatCount="indefinite"/></circle>'
-        )
-    body.append(f'<text x="{cx}" y="{cy - 6}" text-anchor="middle" class="nl" style="font-size:15px">every task</text>')
-    body.append(f'<text x="{cx}" y="{cy + 14}" text-anchor="middle" class="ns" style="font-size:13px">makes the next one better</text>')
-    for i, (label, sub, color) in enumerate(stages):
-        ang = -math.pi / 2 + i * 2 * math.pi / len(stages)
-        nx, ny = cx + r * math.cos(ang), cy + r * math.sin(ang)
-        body.append(f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="15" fill="#0b0f24" stroke="{color}" stroke-width="2"/>')
-        body.append(f'<text x="{nx:.1f}" y="{ny + 4.5:.1f}" text-anchor="middle" class="num" fill="{color}">{i + 1}</text>')
-        right = math.cos(ang) >= -0.01
-        anchor = "start" if right else "end"
-        lx = nx + (26 if right else -26)
-        ly = ny + (-26 if i == 0 else 0)
-        if i == 0:
-            anchor, lx = "middle", nx
-            ly = ny - 30
-        body.append(f'<text x="{lx:.1f}" y="{ly - 2:.1f}" text-anchor="{anchor}" class="nl">{label}</text>')
-        body.append(f'<text x="{lx:.1f}" y="{ly + 15:.1f}" text-anchor="{anchor}" class="ns">{sub}</text>')
-    return svg(w, h, common_defs(w, h), "\n".join(body), style)
-
-
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     (ASSETS / "hero.svg").write_text(banner())
     (ASSETS / "timeline.svg").write_text(timeline())
-    (ASSETS / "compoundai.svg").write_text(loop_card())
-    print("wrote hero.svg, timeline.svg, compoundai.svg")
+    print("wrote hero.svg, timeline.svg")
 
 
 if __name__ == "__main__":
