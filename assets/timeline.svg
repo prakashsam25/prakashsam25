@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">
+<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060914"/><stop offset="0.55" stop-color="#0b0b24"/><stop offset="1" stop-color="#140b2e"/>
+    </linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset="0.25" stop-color="#a78bfa"/>
+      <stop offset="0.5" stop-color="#f472b6"/><stop offset="0.75" stop-color="#fbbf24"/><stop offset="1" stop-color="#60a5fa"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1200 0" dur="14s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="aurora" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#ffffff" fill-opacity="0.09"/></pattern>
+    <radialGradient id="fade" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="dotmask"><rect width="1200" height="350" fill="url(#fade)"/></mask>
+    <clipPath id="card"><rect width="1200" height="350" rx="22"/></clipPath><linearGradient id="track" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="0.35" stop-color="#a78bfa"/><stop offset="0.7" stop-color="#f472b6"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+<style>
+    .yr{font-size:15px;font-weight:800;letter-spacing:0.2em}
+    .tt{fill:#f8fafc;font-size:24px;font-weight:800;letter-spacing:-0.01em}
+    .num{fill:#f8fafc;font-size:40px;font-weight:800;letter-spacing:-0.03em}
+    .unit{fill:#64748b;font-size:11px;font-weight:700;letter-spacing:0.18em}
+    .mult{font-size:13px;font-weight:800}
+    .d{fill:#94a3b8;font-size:14px}
+    .track{stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 2.2s cubic-bezier(.4,0,.2,1) forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    .col{opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .halo{animation:halo 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes halo{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}</style>
+<g clip-path="url(#card)">
+<rect width="1200" height="350" fill="url(#bg)"/>
+<g filter="url(#aurora)" opacity="0.55">
+<circle cx="200" cy="300" r="200" fill="#1e3a8a"><animateTransform attributeName="transform" type="translate" values="0 0;40 -20;0 0" dur="18s" repeatCount="indefinite"/></circle>
+<circle cx="1000" cy="40" r="220" fill="#78350f"><animateTransform attributeName="transform" type="translate" values="0 0;-40 30;0 0" dur="18s" repeatCount="indefinite"/></circle>
+</g>
+<rect width="1200" height="350" fill="url(#dots)" mask="url(#dotmask)"/>
+<line x1="75" y1="64" x2="925" y2="64" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+<line x1="75" y1="64" x2="925" y2="64" stroke="url(#track)" stroke-width="2.5" class="track"/>
+<g class="col" style="animation-delay:0.25s">
+<circle cx="82" cy="64" r="7" fill="#60a5fa" filter="url(#glow)"/>
+<circle cx="82" cy="64" r="7" fill="none" stroke="#60a5fa" stroke-width="2" class="halo" style="animation-delay:0.25s"/>
+<text x="75" y="116" class="yr" fill="#60a5fa">2023</text>
+<text x="75" y="148" class="tt">Hello, world</text>
+<text x="75" y="204" class="num">31</text>
+<text x="75" y="226" class="unit">CONTRIBUTIONS</text>
+<text x="75" y="262" class="d">Account opened July 17.</text>
+<text x="75" y="284" class="d">August was the busiest month.</text>
+</g>
+<g class="col" style="animation-delay:0.60s">
+<circle cx="352" cy="64" r="7" fill="#a78bfa" filter="url(#glow)"/>
+<circle cx="352" cy="64" r="7" fill="none" stroke="#a78bfa" stroke-width="2" class="halo" style="animation-delay:0.60s"/>
+<text x="345" y="116" class="yr" fill="#a78bfa">2024</text>
+<text x="345" y="148" class="tt">Getting serious</text>
+<text x="345" y="204" class="num">437</text>
+<rect x="425.5" y="178" width="47" height="24" rx="12" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-opacity="0.55"/><text x="435.5" y="194.5" class="mult" fill="#a78bfa">14×</text>
+<text x="345" y="226" class="unit">CONTRIBUTIONS</text>
+<text x="345" y="262" class="d">Active every month from April.</text>
+<text x="345" y="284" class="d">November peaked at 87.</text>
+</g>
+<g class="col" style="animation-delay:0.95s">
+<circle cx="622" cy="64" r="7" fill="#f472b6" filter="url(#glow)"/>
+<circle cx="622" cy="64" r="7" fill="none" stroke="#f472b6" stroke-width="2" class="halo" style="animation-delay:0.95s"/>
+<text x="615" y="116" class="yr" fill="#f472b6">2025</text>
+<text x="615" y="148" class="tt">Shipping</text>
+<text x="615" y="204" class="num">823</text>
+<rect x="695.5" y="178" width="56" height="24" rx="12" fill="#f472b6" fill-opacity="0.16" stroke="#f472b6" stroke-opacity="0.55"/><text x="705.5" y="194.5" class="mult" fill="#f472b6">1.9×</text>
+<text x="615" y="226" class="unit">CONTRIBUTIONS</text>
+<text x="615" y="262" class="d">154 contributions in January.</text>
+<text x="615" y="284" class="d">21 in a single day on Aug 12.</text>
+</g>
+<g class="col" style="animation-delay:1.30s">
+<circle cx="892" cy="64" r="7" fill="#fbbf24" filter="url(#glow)"/>
+<circle cx="892" cy="64" r="7" fill="none" stroke="#fbbf24" stroke-width="2" class="halo" style="animation-delay:1.30s"/>
+<text x="885" y="116" class="yr" fill="#fbbf24">2026</text>
+<text x="885" y="148" class="tt">Compounding</text>
+<text x="885" y="204" class="num">2,298+</text>
+<rect x="1036.0" y="178" width="56" height="24" rx="12" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.55"/><text x="1046.0" y="194.5" class="mult" fill="#fbbf24">2.8×</text>
+<text x="885" y="226" class="unit">CONTRIBUTIONS</text>
+<text x="885" y="262" class="d">A 12-day streak in June.</text>
+<text x="885" y="284" class="d">86 contributions on June 22.</text>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="349" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.08"/><rect x="60" y="348" width="1080" height="2" fill="url(#ink)" opacity="0.8"/>
+</svg>

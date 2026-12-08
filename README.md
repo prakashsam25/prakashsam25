@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Prakash Samanta, Lead AI/ML Engineer, Technical Lead" width="100%"/>
+  <img src="./assets/hero.svg" alt="Prakash Samanta, Lead AI/ML Engineer, Technical Lead" width="100%"/>
 </p>
 
 <p align="center">
@@ -29,6 +29,14 @@ prakash = {
 
 ---
 
+### Now building
+
+<p align="center">
+  <img src="./assets/compoundai.svg" alt="CompoundAI: a five-step loop of environment, scored episodes, human review, improvement and a release gate" width="100%"/>
+</p>
+
+---
+
 ### The compounding curve
 
 My first commit on this account landed on **July 17, 2023**. Since then the yearly count has gone
@@ -38,30 +46,9 @@ up, and kept going up, every single year.
   <img src="./assets/journey.svg" alt="Monthly contributions from July 2023 to today" width="100%"/>
 </p>
 
-<table>
-  <tr>
-    <td width="25%" valign="top">
-      <h4>2023 · Hello, world</h4>
-      <b>31</b> contributions<br/>
-      <sub>Opened the account mid-July and made August the busiest month of that first half-year.</sub>
-    </td>
-    <td width="25%" valign="top">
-      <h4>2024 · Getting serious</h4>
-      <b>437</b> contributions · <b>14×</b><br/>
-      <sub>Committed every month from April onward. November peaked at 87, and December 13 brought a 14-contribution day.</sub>
-    </td>
-    <td width="25%" valign="top">
-      <h4>2025 · Shipping</h4>
-      <b>823</b> contributions · <b>1.9×</b><br/>
-      <sub>Opened the year with a 154-contribution January. August 12 hit 21 in a single day.</sub>
-    </td>
-    <td width="25%" valign="top">
-      <h4>2026 · Compounding</h4>
-      <b>2,298+</b> contributions · <b>2.8×</b><br/>
-      <sub>Topped 290 every month from April to June. Ran a 12-day streak (June 15–26) and logged 86 contributions on June 22.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="./assets/timeline.svg" alt="2023: 31 contributions. 2024: 437 (14x). 2025: 823 (1.9x). 2026: 2,298+ (2.8x), with a 12-day streak in June and 86 contributions on June 22." width="100%"/>
+</p>
 
 <details>
 <summary><b>Fun facts from the commit log</b></summary>
