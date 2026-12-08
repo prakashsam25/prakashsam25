@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="Prakash Samanta, Lead AI/ML Engineer" width="100%"/>
+  <img src="./assets/header.svg" alt="Prakash Samanta, Lead AI/ML Engineer, Technical Lead" width="100%"/>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@ models useful outside a demo.
 
 ```python
 prakash = {
-    "role":       "Lead AI/ML Engineer",
+    "role":       "Lead AI/ML Engineer, Technical Lead",
     "thinks_in":  ["rewards", "evals", "release gates", "feedback loops"],
     "ships_with": ["Python", "TypeScript", "PyTorch", "Hugging Face TRL", "LLM APIs", "MCP"],
     "currently":  "building CompoundAI, where every task an agent does becomes training signal",

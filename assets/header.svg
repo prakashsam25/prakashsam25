@@ -42,7 +42,7 @@
     <circle cx="840" cy="90" r="1.3" class="dot" style="animation-delay:.3s"/>
   </g>
   <text x="48" y="96" class="name" fill="url(#ink)">Prakash Samanta</text>
-  <text x="50" y="132" class="role">LEAD AI / ML ENGINEER</text>
+  <text x="50" y="132" class="role">LEAD AI/ML ENGINEER, TECHNICAL LEAD</text>
   <text x="50" y="178" class="line">31 → 437 → 823 → 2,298+ contributions. Compounding since 2023.</text>
   <text x="50" y="178" class="line l2">Building systems where every task teaches the next one.</text>
   <text x="50" y="178" class="line l3">Shipping fixes into OWASP, Microsoft, Hugging Face and ScyllaDB.</text>
