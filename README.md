@@ -44,7 +44,7 @@ up, and kept going up, every single year.
 <br/>
 
 <!-- LIVE:FACTS:START -->
-- **557 active days** out of the 1,243 since the account was created.
+- **557 active days** out of the 1,244 since the account was created.
 - **Monday is my power day** with 786 contributions, the most of any weekday. Weekends account for only about 6%.
 - **June 2026 was the biggest month ever** with 332 contributions.
 - **Longest streak: 12 days** (June 15–26, 2026).
