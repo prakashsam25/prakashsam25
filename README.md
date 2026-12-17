@@ -44,10 +44,10 @@ up, and kept going up, every single year.
 <br/>
 
 <!-- LIVE:FACTS:START -->
-- **563 active days** out of the 1,249 since the account was created.
+- **564 active days** out of the 1,249 since the account was created.
 - **Monday is my power day** with 798 contributions, the most of any weekday. Weekends account for only about 6%.
 - **June 2026 was the biggest month ever** with 332 contributions.
-- **Longest streak: 12 days** (June 15–26, 2026).
+- **Longest streak: 13 days** (December 6–18, 2026).
 - **Biggest single day: 86** contributions on June 22, 2026.
 - **79× growth** from 2023 to 2026.
 <!-- LIVE:FACTS:END -->
@@ -74,7 +74,6 @@ test and changes as little as possible.
 | [huggingface/controlnet_aux](https://github.com/huggingface/controlnet_aux/pulls?q=author%3Aprakashsam25) | Compatibility with the MediaPipe Tasks API | ![review](https://img.shields.io/badge/review-open-22c55e?style=flat-square) |
 | [Aspian-Alliance/agent-rulebook](https://github.com/Aspian-Alliance/agent-rulebook/pulls?q=author%3Aprakashsam25) | Deterministic Cline rules target | ![review](https://img.shields.io/badge/review-open-22c55e?style=flat-square) |
 | [scylladb/python-driver](https://github.com/scylladb/python-driver/pulls?q=author%3Aprakashsam25) | Scheduler drains callbacks when the executor rejects work | ![review](https://img.shields.io/badge/review-open-22c55e?style=flat-square) |
-| [oclif/plugin-not-found](https://github.com/oclif/plugin-not-found/pulls?q=author%3Aprakashsam25) | Render help for accepted suggestions | ![review](https://img.shields.io/badge/review-open-22c55e?style=flat-square) |
 <!-- LIVE:UPSTREAM:END -->
 
 ---
