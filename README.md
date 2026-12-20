@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg"/>
-  <img src="./assets/hero.svg" alt="Prakash Samanta, Lead AI/ML Engineer" width="100%"/>
+  <img src="./assets/hero.svg" alt="Prakash Samanta, Technical Lead and Software Engineer" width="100%"/>
 </picture>
 
 <p align="center">
@@ -14,10 +14,11 @@
 
 <br/>
 
-I build AI agents and the machinery that keeps them honest: evaluations that score every attempt,
-limits enforced in code rather than in prompts, and release gates that promote a new model only when
-it beats the one already running. Most of my days go into conversational shopping assistants, and
-lately into a stranger question: what changes when the buyer is an agent too?
+I'm a technical lead and software engineer. I design and build backend services, lead the team
+that ships them, and increasingly put AI into the products we build: agents, retrieval, and the
+evaluations that decide whether a new version is good enough to release. Most of my days go into
+conversational shopping assistants, and lately into a stranger question: what changes when the
+buyer is an agent too?
 
 <br/>
 
@@ -64,4 +65,4 @@ Fixes and small features I've sent to other projects, kept up to date automatica
 
 ### Toolbox
 
-<samp>Python · TypeScript · PyTorch · Hugging Face TRL · vLLM · LangGraph · MCP · LLM APIs · Langfuse</samp>
+<samp>Python · TypeScript · SQL · backend services · system design · LLM APIs · LangGraph · MCP · PyTorch · vLLM · Langfuse</samp>

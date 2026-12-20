@@ -17,7 +17,7 @@ THEMES = {
     },
 }
 
-TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Prakash Samanta, Lead AI/ML Engineer">
+TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Prakash Samanta, Technical Lead · Software Engineer">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{bg1}"/>
@@ -73,8 +73,8 @@ TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" 
     <g class="font">
       <text class="mono" x="72" y="104" font-size="15" letter-spacing="3" fill="{muted}">HI, I'M</text>
       <text x="70" y="166" font-size="60" font-weight="700" letter-spacing="-1.5" fill="{name}">Prakash Samanta</text>
-      <text x="72" y="208" font-size="22" font-weight="500" fill="{role}">Lead AI/ML Engineer</text>
-      <text class="mono" x="72" y="244" font-size="14" fill="{muted}">agents · evaluations · guardrails · feedback loops</text>
+      <text x="72" y="208" font-size="22" font-weight="500" fill="{role}">Technical Lead · Software Engineer</text>
+      <text class="mono" x="72" y="244" font-size="14" fill="{muted}">backend systems · AI products · team leadership</text>
     </g>
   </g>
 </svg>
