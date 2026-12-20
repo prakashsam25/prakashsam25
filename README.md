@@ -5,7 +5,7 @@
 
 <p align="center">
   <samp>
-    <a href="https://iamprakashs.github.io">portfolio</a> ·
+    <a href="https://prakashsam25.github.io">portfolio</a> ·
     <a href="https://github.com/prakashsam25/commerce-frontiers">research notes</a> ·
     <a href="https://github.com/prakashsam25/commerce-frontiers-lab">experiments</a> ·
     <a href="mailto:prakashsamanta365@gmail.com">email</a>
