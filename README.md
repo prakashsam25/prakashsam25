@@ -4,6 +4,11 @@
 <img src="./assets/console/about.svg" width="100%" align="top" alt="I&#x27;m a technical lead and AI developer. I work directly with customers and their teams: sitting in on discovery, finding the problem worth solving, and turning it into a working prototype on their own data in days rather than months. Then I take it the rest of the way, wiring it into their systems, hardening it for production and staying close after launch, so what we learn in the field flows back into the product. Lately I have been writing about a stranger question: what changes when the buyer is an agent too?">
 <img src="./assets/console/what-i-do.svg" width="100%" align="top" alt="What I do: Discover: sit with customers, map the workflow, agree what success looks like; Prototype: a working demo on real data in days, not a slide deck; Integrate: connect models to customer data, APIs, auth and existing systems; Deploy: ship into their cloud or on-prem, with evals, monitoring and guardrails; Own it: stay through rollout, train the people using it, measure the impact; Feed back: turn field lessons into product features and reusable tooling; Lead: guide the engineers building it and explain trade-offs to every audience">
 <img src="./assets/console/how-i-work.svg" width="100%" align="top" alt="How I work">
+<img src="./assets/console/section-activity.svg" width="100%" align="top" alt="Activity">
+<img src="./assets/console/activity-tiles.svg" width="100%" align="top" alt="Activity in the last 12 months">
+<img src="./assets/console/heatmap.svg" width="100%" align="top" alt="Contribution heatmap">
+<img src="./assets/console/activity-charts.svg" width="100%" align="top" alt="Contributions by month and by weekday">
+<img src="./assets/console/activity-mix.svg" width="100%" align="top" alt="Where the work happens">
 <img src="./assets/console/section-oss.svg" width="100%" align="top" alt="Open source">
 <img src="./assets/console/skyline.svg" width="100%" align="top" alt="Open source skyline: one building per project, height by stars">
 <a href="https://github.com/narwhals-dev/narwhals/pull/4327"><img src="./assets/console/oss-01.svg" width="100%" align="top" alt="narwhals-dev/narwhals: Keep null values in DuckDB unpivot (merged)"></a>

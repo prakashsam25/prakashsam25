@@ -18,6 +18,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
+from activity import Activity, fetch_activity
 from upstream import USER, Upstream, fetch_upstream
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -351,6 +352,221 @@ def principles() -> None:
     write_svg("how-i-work.svg", h, body, "How I work: " + "; ".join(f"{t}. {d}" for t, d in PRINCIPLES))
 
 
+HEAT = ["rgba(167,139,250,.08)", "#3b2d6b", "#6d4fc4", "#a78bfa", PINK]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def count_up(x, y, value: int, size: float, start: float, fill: str, anchor="start") -> str:
+    """Numbers count up from zero: each frame is its own text, shown for a moment, and the last one stays."""
+    frames, step = 16, 0.055
+    out = ""
+    for k in range(frames - 1):
+        shown = round(value * (1 - (1 - k / (frames - 1)) ** 3))
+        out += (
+            f'<text x="{x}" y="{y}" font-size="{size}" font-weight="700" text-anchor="{anchor}" fill="{fill}" '
+            f'opacity="0" style="animation:cf {step}s linear {start + k * step:.3f}s">{shown:,}</text>'
+        )
+    out += (
+        f'<text x="{x}" y="{y}" font-size="{size}" font-weight="700" text-anchor="{anchor}" fill="{fill}" '
+        f'class="ln" style="animation-delay:{start + (frames - 1) * step:.3f}s">{value:,}</text>'
+    )
+    return out
+
+
+def activity_tiles(a: Activity) -> None:
+    current, longest = a.streaks()
+    busiest = a.busiest
+    tiles = [
+        (a.total, "contributions", "in the last 12 months"),
+        (a.active_days, "active days", f"{round(a.active_days * 100 / max(len(a.days), 1))}% of the year"),
+        (longest, "longest streak", f"current streak {current} day{'s' if current != 1 else ''}"),
+        (busiest.count, "busiest day", busiest.date.strftime("%d %b %Y").lstrip("0")),
+    ]
+    gap = 12
+    tile_w = (RIGHT - LEFT - 48 - gap * 3) / 4
+    body = ""
+    for i, (value, label, note) in enumerate(tiles):
+        x = LEFT + 24 + i * (tile_w + gap)
+        body += (
+            f'<g class="ln" style="animation-delay:{0.1 + i * 0.08:.2f}s">'
+            f'<rect x="{x:.1f}" y="10" width="{tile_w:.1f}" height="96" rx="12" fill="rgba(255,255,255,.02)" stroke="{LINE}"/>'
+            f'<rect x="{x + 16:.1f}" y="10" width="{tile_w - 32:.1f}" height="2" fill="url(#rail)" opacity=".8"/>'
+            + text(x + 18, 36, esc(label), "dim", 12)
+            + text(x + 18, 92, esc(note), "faint", 11)
+            + "</g>"
+            + count_up(round(x + 18, 1), 72, value, 28, 0.35 + i * 0.12, "url(#name)")
+        )
+    defs = (
+        f'<linearGradient id="name" x1="0" x2="1"><stop offset="0" stop-color="{STRONG}"/>'
+        f'<stop offset="1" stop-color="{VIOLET}"/></linearGradient>'
+    )
+    css = "@keyframes cf{from,to{opacity:1}}"
+    alt = "; ".join(f"{label}: {value:,} ({note})" for value, label, note in tiles)
+    write_svg("activity-tiles.svg", 120, body, alt, css=css, defs=defs)
+
+
+def heatmap(a: Activity) -> None:
+    cell, gap = 10.5, 3.5
+    pitch = cell + gap
+    weeks = a.weeks
+    x0 = LEFT + 24 + 34
+    grid_w = len(weeks) * pitch - gap
+    x0 += (RIGHT - LEFT - 48 - 34 - grid_w) / 2
+    y0 = 46
+    body = ""
+    seen_month = None
+    for wi, week in enumerate(weeks):
+        first = week[0].date
+        if first.month != seen_month and first.day <= 7:
+            seen_month = first.month
+            if wi < len(weeks) - 2:
+                body += text(x0 + wi * pitch, y0 - 10, MONTHS[first.month - 1], "faint", 11)
+        cells = ""
+        for d in week:
+            cells += (
+                f'<rect x="{x0 + wi * pitch:.1f}" y="{y0 + d.weekday * pitch:.1f}" width="{cell}" height="{cell}" rx="2.5" '
+                f'fill="{HEAT[d.level]}"/>'
+            )
+        body += f'<g class="ln" style="animation-delay:{0.1 + wi * 0.014:.3f}s">{cells}</g>'
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        body += text(x0 - 10, y0 + row * pitch + cell - 1.5, name, "faint", 10.5, "end")
+    legend_x = RIGHT - 24 - 5 * pitch - 46
+    legend_y = y0 + 7 * pitch + 22
+    body += text(legend_x - 8, legend_y + cell - 1.5, "less", "faint", 10.5, "end")
+    body += "".join(
+        f'<rect x="{legend_x + i * pitch:.1f}" y="{legend_y}" width="{cell}" height="{cell}" rx="2.5" fill="{c}"/>'
+        for i, c in enumerate(HEAT)
+    )
+    body += text(legend_x + 5 * pitch + 4, legend_y + cell - 1.5, "more", "faint", 10.5)
+    body += text(x0, legend_y + cell - 1.5, "private work shows as anonymous counts", "faint", 10.5)
+    h = height_for(legend_y + cell + 18)
+    write_svg("heatmap.svg", h, body, f"Contribution heatmap: {a.total:,} contributions over the last 12 months.")
+
+
+def charts(a: Activity) -> None:
+    h = 240
+    gap = 16
+    panel_w = (RIGHT - LEFT - 48 - gap) / 2
+    lx = LEFT + 24
+    rx = lx + panel_w + gap
+    top, bottom = 52, 196
+
+    by_month: dict[tuple[int, int], int] = {}
+    for d in a.days:
+        key = (d.date.year, d.date.month)
+        by_month[key] = by_month.get(key, 0) + d.count
+    months = list(by_month.items())[-12:]
+    peak = max((v for _, v in months), default=1) or 1
+    px0, px1 = lx + 22, lx + panel_w - 22
+    stepx = (px1 - px0) / max(len(months) - 1, 1)
+    points = [(px0 + i * stepx, bottom - (v / peak) * (bottom - top - 18)) for i, (_, v) in enumerate(months)]
+    line = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in points)
+    area = f"{line} L{points[-1][0]:.1f} {bottom} L{points[0][0]:.1f} {bottom} Z"
+    length = sum(math.dist(points[i], points[i + 1]) for i in range(len(points) - 1))
+    best = max(range(len(months)), key=lambda i: months[i][1])
+
+    left = (
+        f'<rect x="{lx}" y="10" width="{panel_w:.1f}" height="{h - 20}" rx="12" fill="rgba(255,255,255,.02)" stroke="{LINE}"/>'
+        + text(lx + 18, 36, "contributions by month", "dim", 12)
+        + "".join(
+            f'<path d="M{px0} {bottom - f * (bottom - top - 18):.1f}H{px1}" stroke="{LINE}" stroke-dasharray="2 4"/>'
+            for f in (0, 0.5, 1)
+        )
+        + f'<path d="{area}" fill="url(#area)" class="ln" style="animation-delay:.9s"/>'
+        + f'<path d="{line}" fill="none" stroke="url(#rail)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" '
+        f'stroke-dasharray="{length:.0f}" style="animation:draw 1.4s ease-out .2s both"/>'
+        + "".join(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{3.6 if i == best else 2.2}" fill="{PINK if i == best else VIOLET}" '
+            f'class="ln" style="animation-delay:{0.3 + i * 0.1:.2f}s"/>'
+            for i, (x, y) in enumerate(points)
+        )
+        + text(points[best][0], points[best][1] - 10, f"{months[best][1]:,}", "pk", 11, "middle", delay=1.4)
+        + "".join(
+            text(x, bottom + 18, MONTHS[m - 1][0], "faint", 10.5, "middle")
+            for (x, _), ((_, m), _) in zip(points, months)
+        )
+    )
+
+    order = [1, 2, 3, 4, 5, 6, 0]
+    totals = [sum(d.count for d in a.days if d.weekday == w) for w in order]
+    tmax = max(totals) or 1
+    bar_w = 26
+    bx0 = rx + 30
+    bstep = (panel_w - 60 - bar_w) / 6
+    bars = ""
+    for i, (w, v) in enumerate(zip(order, totals)):
+        bh = max(2, (v / tmax) * (bottom - top - 18))
+        x = bx0 + i * bstep
+        top_bar = v == tmax
+        bars += (
+            f'<rect x="{x:.1f}" y="{bottom - bh:.1f}" width="{bar_w}" height="{bh:.1f}" rx="5" '
+            f'fill="{"url(#barhot)" if top_bar else "url(#bar)"}" class="grow" style="animation-delay:{0.25 + i * 0.08:.2f}s"/>'
+            + text(x + bar_w / 2, bottom - bh - 8, f"{v:,}", "pk" if top_bar else "dim", 10.5, "middle", delay=0.9 + i * 0.05)
+            + text(x + bar_w / 2, bottom + 18, "MTWTFSS"[i], "faint", 10.5, "middle")
+        )
+    right = (
+        f'<rect x="{rx:.1f}" y="10" width="{panel_w:.1f}" height="{h - 20}" rx="12" fill="rgba(255,255,255,.02)" stroke="{LINE}"/>'
+        + text(rx + 18, 36, "contributions by weekday", "dim", 12)
+        + bars
+    )
+    defs = (
+        f'<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" stop-opacity=".35"/>'
+        f'<stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></linearGradient>'
+        f'<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}"/>'
+        f'<stop offset="1" stop-color="#4c3399"/></linearGradient>'
+        f'<linearGradient id="barhot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PINK}"/>'
+        f'<stop offset="1" stop-color="#8f2f66"/></linearGradient>'
+    )
+    css = (
+        "@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}"
+        "@keyframes grow{from{transform:scaleY(0)}to{transform:none}}"
+        ".grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}"
+    ).replace("var(--len)", f"{length:.0f}")
+    alt = (
+        "Contributions by month: " + ", ".join(f"{MONTHS[m - 1]} {v}" for (_, m), v in months)
+        + ". By weekday: " + ", ".join(f"{n} {v}" for n, v in zip(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], totals))
+    )
+    write_svg("activity-charts.svg", h, left + right, alt, css=css, defs=defs)
+
+
+def mix(a: Activity) -> None:
+    parts = [
+        ("private repositories", a.private, "#5b45a8"),
+        ("commits", a.commits, VIOLET),
+        ("pull requests", a.pull_requests, PINK),
+        ("reviews", a.reviews, "#fbbf24"),
+        ("issues", a.issues, MINT),
+    ]
+    parts = [p for p in parts if p[1] > 0]
+    total = sum(v for _, v, _ in parts) or 1
+    x0, x1 = LEFT + 36, RIGHT - 36
+    width = x1 - x0
+    minimum = 6
+    widths = [max(minimum, v / total * width) for _, v, _ in parts]
+    scale = (width - 2 * (len(parts) - 1)) / sum(widths)
+    widths = [w * scale for w in widths]
+    body = text(x0, 30, "where the work happens", "dim", 12)
+    x = x0
+    for i, ((label, value, color), w) in enumerate(zip(parts, widths)):
+        body += (
+            f'<rect x="{x:.1f}" y="44" width="{w:.1f}" height="14" rx="4" fill="{color}" class="grow-x" '
+            f'style="animation-delay:{0.2 + i * 0.15:.2f}s"/>'
+        )
+        x += w + 2
+    lx = x0
+    for label, value, color in parts:
+        item = f"{label} {value:,} · {value * 100 / total:.0f}%" if value * 100 / total >= 1 else f"{label} {value:,}"
+        body += f'<rect x="{lx:.1f}" y="76" width="9" height="9" rx="2" fill="{color}"/>'
+        body += text(lx + 15, 85, f'<tspan class="fg">{esc(label)}</tspan><tspan class="faint"> {esc(item[len(label):])}</tspan>', size=11.5)
+        lx += (len(item) + 2) * 11.5 * CHAR + 22
+    css = (
+        "@keyframes growx{from{transform:scaleX(0)}to{transform:none}}"
+        ".grow-x{transform-box:fill-box;transform-origin:0 50%;animation:growx .7s cubic-bezier(.2,.8,.2,1) both}"
+    )
+    write_svg("activity-mix.svg", 120, body,
+              "Where the work happens: " + ", ".join(f"{label} {value}" for label, value, _ in parts), css=css)
+
+
 def star(x: float, y: float, r: float = 5) -> str:
     points = " ".join(
         f"{x + (r if k % 2 == 0 else r * 0.45) * math.sin(k * math.pi / 5):.1f},"
@@ -577,6 +793,11 @@ def build_readme(oss: list[tuple[str, str, str]], research: list[tuple[str, str,
         img("about.svg", ABOUT),
         img("what-i-do.svg", "What I do: " + "; ".join(f"{v}: {d}" for v, d in DUTIES)),
         img("how-i-work.svg", "How I work"),
+        img("section-activity.svg", "Activity"),
+        img("activity-tiles.svg", "Activity in the last 12 months"),
+        img("heatmap.svg", "Contribution heatmap"),
+        img("activity-charts.svg", "Contributions by month and by weekday"),
+        img("activity-mix.svg", "Where the work happens"),
         img("section-oss.svg", "Open source"),
         img("skyline.svg", "Open source skyline: one building per project, height by stars"),
         *(f'<a href="{url}">{img(file, alt)}</a>' for file, url, alt in oss),
@@ -605,6 +826,12 @@ def main() -> None:
     about()
     duties()
     principles()
+    activity = fetch_activity()
+    section("activity", "~/activity", "# twelve months of commits, reviews and pull requests, redrawn daily")
+    activity_tiles(activity)
+    heatmap(activity)
+    charts(activity)
+    mix(activity)
     section("oss", "~/open-source", "# fixes and features sent to other people's projects, redrawn daily")
     skyline(projects)
     oss = oss_rows(projects)
