@@ -1,68 +1,33 @@
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg"/>
-  <img src="./assets/hero.svg" alt="Prakash Samanta, Technical Lead and Software Engineer" width="100%"/>
-</picture>
-
 <p align="center">
-  <samp>
-    <a href="https://prakashsam25.github.io">portfolio</a> ·
-    <a href="https://github.com/prakashsam25/commerce-frontiers">research notes</a> ·
-    <a href="https://github.com/prakashsam25/commerce-frontiers-lab">experiments</a> ·
-    <a href="mailto:prakashsamanta365@gmail.com">email</a>
-  </samp>
+<img src="./assets/console/header.svg" width="100%" align="top" alt="Prakash Samanta, Technical Lead and AI Developer. Customer-facing AI, backend systems, team leadership.">
+<a href="https://prakashsam25.github.io"><img src="./assets/console/link-portfolio.svg" width="26.7044%" align="top" alt="Portfolio"></a><a href="https://github.com/prakashsam25/commerce-frontiers"><img src="./assets/console/link-research.svg" width="23.2954%" align="top" alt="Research"></a><a href="https://github.com/prakashsam25/commerce-frontiers-lab"><img src="./assets/console/link-experiments.svg" width="23.2954%" align="top" alt="Experiments"></a><a href="mailto:prakashsamanta365@gmail.com"><img src="./assets/console/link-email.svg" width="26.7044%" align="top" alt="Email"></a>
+<img src="./assets/console/about.svg" width="100%" align="top" alt="I&#x27;m a technical lead and AI developer. I work directly with customers and their teams: sitting in on discovery, finding the problem worth solving, and turning it into a working prototype on their own data in days rather than months. Then I take it the rest of the way, wiring it into their systems, hardening it for production and staying close after launch, so what we learn in the field flows back into the product. Lately I have been writing about a stranger question: what changes when the buyer is an agent too?">
+<img src="./assets/console/what-i-do.svg" width="100%" align="top" alt="What I do: Discover: sit with customers, map the workflow, agree what success looks like; Prototype: a working demo on real data in days, not a slide deck; Integrate: connect models to customer data, APIs, auth and existing systems; Deploy: ship into their cloud or on-prem, with evals, monitoring and guardrails; Own it: stay through rollout, train the people using it, measure the impact; Feed back: turn field lessons into product features and reusable tooling; Lead: guide the engineers building it and explain trade-offs to every audience">
+<img src="./assets/console/how-i-work.svg" width="100%" align="top" alt="How I work">
+<img src="./assets/console/section-oss.svg" width="100%" align="top" alt="Open source">
+<img src="./assets/console/skyline.svg" width="100%" align="top" alt="Open source skyline: one building per project, height by stars">
+<a href="https://github.com/narwhals-dev/narwhals/pull/4327"><img src="./assets/console/oss-01.svg" width="100%" align="top" alt="narwhals-dev/narwhals: Keep null values in DuckDB unpivot (merged)"></a>
+<a href="https://github.com/pytest-dev/pyfakefs/pull/1392"><img src="./assets/console/oss-02.svg" width="100%" align="top" alt="pytest-dev/pyfakefs: Add fake implementations of os.pread and os.pwrite (merged)"></a>
+<a href="https://github.com/sillsdev/appbuilder-pwa/pull/1213"><img src="./assets/console/oss-03.svg" width="100%" align="top" alt="sillsdev/appbuilder-pwa: Polyfill Array.toSorted for older Safari (merged)"></a>
+<a href="https://github.com/Nayjest/ai-microcore/pull/231"><img src="./assets/console/oss-04.svg" width="100%" align="top" alt="Nayjest/ai-microcore: Repair Gemma JSON key artifacts (merged)"></a>
+<a href="https://github.com/OWASP/legacy2mcp/pull/216"><img src="./assets/console/oss-05.svg" width="100%" align="top" alt="OWASP/legacy2mcp: IBM Db2 LUW, Firebird and SAP SQL Anywhere dialects (3 merged)"></a>
+<a href="https://github.com/bitwarden/clients/pull/25606"><img src="./assets/console/oss-06.svg" width="100%" align="top" alt="bitwarden/clients: Fill the phone number into fields with a tel autocomplete value (in review)"></a>
+<a href="https://github.com/dask/dask/pull/12869"><img src="./assets/console/oss-07.svg" width="100%" align="top" alt="dask/dask: Handle missing values when combining Series min/max results (in review)"></a>
+<a href="https://github.com/huggingface/controlnet_aux/pull/124"><img src="./assets/console/oss-08.svg" width="100%" align="top" alt="huggingface/controlnet_aux: Compatibility with the MediaPipe Tasks API (in review)"></a>
+<a href="https://github.com/Aspian-Alliance/agent-rulebook/pull/29"><img src="./assets/console/oss-09.svg" width="100%" align="top" alt="Aspian-Alliance/agent-rulebook: Deterministic Cline rules target (in review)"></a>
+<a href="https://github.com/scylladb/python-driver/pull/1323"><img src="./assets/console/oss-10.svg" width="100%" align="top" alt="scylladb/python-driver: Drain callbacks when executor rejects (in review)"></a>
+<a href="https://github.com/pulls?q=author%3Aprakashsam25+is%3Apr+-user%3Aprakashsam25"><img src="./assets/console/all-prs.svg" width="100%" align="top" alt="All pull requests on GitHub"></a>
+<img src="./assets/console/section-research.svg" width="100%" align="top" alt="Research notes">
+<a href="https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/01-agent-to-agent-negotiation.md"><img src="./assets/console/research-01.svg" width="100%" align="top" alt="When your shopping agent haggles with the store&#x27;s agent. Finding: The buyer agent revealed its full budget in every negotiation"></a>
+<a href="https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/02-generated-storefronts.md"><img src="./assets/console/research-02.svg" width="100%" align="top" alt="The website that builds itself for every shopper. Finding: Generated pages won most comparisons, but the judge was too biased to trust"></a>
+<a href="https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/03-know-your-agent.md"><img src="./assets/console/research-03.svg" width="100%" align="top" alt="Know your agent: trust when the buyer is a machine. Finding: A mandate checker blocked every rule break, yet manipulated listings got through"></a>
+<a href="https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/04-proactive-shopping.md"><img src="./assets/console/research-04.svg" width="100%" align="top" alt="Buying before you ask. Finding: Auto-ordering works only for the most regular items"></a>
+<a href="https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/05-ai-live-stream-sellers.md"><img src="./assets/console/research-05.svg" width="100%" align="top" alt="AI hosts that sell around the clock. Finding: Fast, mostly correct answers, and one confident out-of-stock mistake"></a>
+<a href="https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/06-demand-for-products-that-do-not-exist.md"><img src="./assets/console/research-06.svg" width="100%" align="top" alt="Predicting demand for products that don&#x27;t exist yet. Finding: Synthetic shoppers passed sanity checks but hardly disagreed with each other"></a>
+<a href="https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/07-private-on-device-shopping-agents.md"><img src="./assets/console/research-07.svg" width="100%" align="top" alt="The shopping agent that works only for you. Finding: A private on-device agent respected constraints far better than a store assistant"></a>
+<a href="https://github.com/prakashsam25/commerce-frontiers-lab"><img src="./assets/console/all-experiments.svg" width="100%" align="top" alt="Experiments and results"></a>
+<img src="./assets/console/toolbox.svg" width="100%" align="top" alt="Toolbox">
+<a href="mailto:prakashsamanta365@gmail.com"><img src="./assets/console/footer.svg" width="100%" align="top" alt="Open to new roles. Say hello by email."></a>
 </p>
 
-<br/>
-
-I'm a technical lead and software engineer. I design and build backend services, lead the team
-that ships them, and increasingly put AI into the products we build: agents, retrieval, and the
-evaluations that decide whether a new version is good enough to release. Most of my days go into
-conversational shopping assistants, and lately into a stranger question: what changes when the
-buyer is an agent too?
-
-<br/>
-
-### Research notes
-
-Seven working notes on ideas that could reshape commerce. Each one comes with a small experiment
-that runs on a laptop with a local model, meant to find out whether the idea deserves a proper study.
-
-| Note | What the first experiment found |
-| --- | --- |
-| [When your shopping agent haggles with the store's agent](https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/01-agent-to-agent-negotiation.md) | The buyer agent revealed its full budget in every negotiation |
-| [The website that builds itself for every shopper](https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/02-generated-storefronts.md) | Generated pages won most comparisons, but the judge was too biased to trust |
-| [Know your agent: trust when the buyer is a machine](https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/03-know-your-agent.md) | A mandate checker blocked every rule break, yet manipulated listings got through |
-| [Buying before you ask](https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/04-proactive-shopping.md) | Auto-ordering works only for the most regular items |
-| [AI hosts that sell around the clock](https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/05-ai-live-stream-sellers.md) | Fast, mostly correct answers, and one confident out-of-stock mistake |
-| [Predicting demand for products that don't exist yet](https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/06-demand-for-products-that-do-not-exist.md) | Synthetic shoppers passed sanity checks but hardly disagreed with each other |
-| [The shopping agent that works only for you](https://github.com/prakashsam25/commerce-frontiers/blob/main/posts/07-private-on-device-shopping-agents.md) | A private on-device agent respected constraints far better than a store assistant |
-
-Three lessons kept coming back: rules written in a prompt are not enforced, so they belong in code;
-code catches rule breaks but not manipulation within the rules; and small models make unreliable judges.
-
-<br/>
-
-### Open source
-
-Fixes and small features I've sent to other projects, kept up to date automatically.
-
-<!-- LIVE:UPSTREAM:START -->
-| Project | Change | Status |
-| --- | --- | --- |
-| [narwhals-dev/narwhals](https://github.com/narwhals-dev/narwhals/pulls?q=author%3Aprakashsam25) | Keep null values in DuckDB unpivot | <sub>merged</sub> |
-| [pytest-dev/pyfakefs](https://github.com/pytest-dev/pyfakefs/pulls?q=author%3Aprakashsam25) | Add fake implementations of os.pread and os.pwrite | <sub>merged</sub> |
-| [sillsdev/appbuilder-pwa](https://github.com/sillsdev/appbuilder-pwa/pulls?q=author%3Aprakashsam25) | Polyfill `Array.toSorted` for older Safari | <sub>merged</sub> |
-| [Nayjest/ai-microcore](https://github.com/Nayjest/ai-microcore/pulls?q=author%3Aprakashsam25) | Repair Gemma JSON key artifacts | <sub>merged</sub> |
-| [OWASP/legacy2mcp](https://github.com/OWASP/legacy2mcp/pulls?q=author%3Aprakashsam25) | IBM Db2 LUW, Firebird and SAP SQL Anywhere database dialects | <sub>3 merged</sub> |
-| [bitwarden/clients](https://github.com/bitwarden/clients/pulls?q=author%3Aprakashsam25) | Fill the phone number into fields with a tel autocomplete value | <sub>in review</sub> |
-| [dask/dask](https://github.com/dask/dask/pulls?q=author%3Aprakashsam25) | Handle missing values when combining Series min/max results | <sub>in review</sub> |
-| [huggingface/controlnet_aux](https://github.com/huggingface/controlnet_aux/pulls?q=author%3Aprakashsam25) | Compatibility with the MediaPipe Tasks API | <sub>in review</sub> |
-| [Aspian-Alliance/agent-rulebook](https://github.com/Aspian-Alliance/agent-rulebook/pulls?q=author%3Aprakashsam25) | Deterministic Cline rules target | <sub>in review</sub> |
-| [scylladb/python-driver](https://github.com/scylladb/python-driver/pulls?q=author%3Aprakashsam25) | Scheduler drains callbacks when the executor rejects work | <sub>in review</sub> |
-<!-- LIVE:UPSTREAM:END -->
-
-<br/>
-
-### Toolbox
-
-<samp>Python · TypeScript · SQL · backend services · system design · LLM APIs · LangGraph · MCP · PyTorch · vLLM · Langfuse</samp>
+<!-- Generated by scripts/build_console.py. Edit the script, not this file. -->
